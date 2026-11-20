@@ -33,6 +33,7 @@ attributes:
       - [ "Use custom environment", "custom", data-hide-auto-modules-r: true, data-hide-texlive-load: true ]
   auto_modules_r:
     label: "R version"
+    filter: ^4\.5\.2$
   texlive_load:
     widget: check_box
     checked_value: 1
