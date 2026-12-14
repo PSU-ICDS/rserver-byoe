@@ -1,10 +1,5 @@
 #!/bin/bash
 
-# Load rstudio-server module
-<%- require "socket" -%>
-module use /storage/sys/<%= Socket.gethostname %>/modules
-module load "${RSTUDIOSERVER:-rstudioserver}"
-
 # Setup R version module or custom environment
 <%- if context.environment_check == "custom" -%>
 <%= context.custom_environment.gsub /\r\n?/, "\n" %>
@@ -14,6 +9,11 @@ module load texlive
 <%- end -%>
 module load <%= context.auto_modules_r %>
 <%- end -%>
+
+# Load rstudio-server module
+<%- require "socket" -%>
+module use /storage/sys/<%= Socket.gethostname %>/modules
+module load "${RSTUDIOSERVER:-rstudioserver}"
 
 # PAM auth helper used by RStudio
 export RSTUDIO_AUTH="<%= session.staged_root.join("bin", "auth") %>"
